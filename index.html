@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spades Sovereign Table</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#d4af37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spades">
+<link rel="apple-touch-icon" href="/icons/icon-192.jpg">
+
 <style>
 :root { --felt: #0d4a2e; --gold: #d4af37; --card-bg: #f8f5f0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -140,6 +147,12 @@ function newGame() { scores = {NS:0, EW:0}; document.getElementById('score').tex
 function log(msg) { const el = document.getElementById('log'); el.innerHTML = msg + '<br>' + el.innerHTML; }
 
 deal();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
 </script>
 </body>
 </html>
